@@ -3,6 +3,7 @@
  *-----------------------------------------------------------------------------*/
 #include <assert.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "mrtklib/rtklib.h"
 
@@ -239,11 +240,29 @@ void utest4(void) {
 
     printf("%s utset4 : OK\n", __FILE__);
 }
+/* Both LLH angle formats write the same north/east/up covariance columns. */
+static void test_llh_header(void) {
+    solopt_t opt = solopt_default;
+    char decimal[MAXSOLMSG + 1], dms[MAXSOLMSG + 1];
+    const char *a, *b;
+
+    opt.posf = SOLF_LLH;
+    opt.degf = 0;
+    decimal[outsolheads((uint8_t*)decimal, &opt)] = '\0';
+    opt.degf = 1;
+    dms[outsolheads((uint8_t*)dms, &opt)] = '\0';
+    a = strstr(decimal, "sdne(m)");
+    b = strstr(dms, "sdne(m)");
+    assert(a && b && strstr(a, "sdeu(m)") && strstr(a, "sdun(m)"));
+    assert(strcmp(a, b) == 0);
+}
+
 int main(void) {
     utest1();
     utest_expath_long();
     utest2();
     utest3();
     utest4();
+    test_llh_header();
     return 0;
 }

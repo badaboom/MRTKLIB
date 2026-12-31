@@ -1712,7 +1712,7 @@ int outsolheads(uint8_t* buff, const solopt_t* opt) {
                          "%16s%s%16s%s%10s%s%3s%s%3s%s%8s%s%8s%s%8s%s%8s%s%8s%s"
                          "%8s%s%6s%s%6s",
                          "latitude(d'\")", sep, "longitude(d'\")", sep, "height(m)", sep, "Q", sep, "ns", sep, "sdn(m)",
-                         sep, "sde(m)", sep, "sdu(m)", sep, "sdne(m)", sep, "sdeu(m)", sep, "sdue(m)", sep, "age(s)",
+                         sep, "sde(m)", sep, "sdu(m)", sep, "sdne(m)", sep, "sdeu(m)", sep, "sdun(m)", sep, "age(s)",
                          sep, "ratio");
         } else {
             p += sprintf(p,
