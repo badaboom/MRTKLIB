@@ -43,14 +43,14 @@ extern "C" {
 /**
  * @brief Convert degree to degree-minute-second.
  * @param[in]  deg   Degree
- * @param[out] dms   Degree-minute-second {deg, min, sec}
+ * @param[out] dms   Degree-minute-second {deg, min, sec}. The sign is on deg, including negative zero.
  * @param[in]  ndec  Number of decimals of second
  */
 void deg2dms(double deg, double* dms, int ndec);
 
 /**
  * @brief Convert degree-minute-second to degree.
- * @param[in] dms  Degree-minute-second {deg, min, sec}
+ * @param[in] dms  Degree-minute-second {deg, min, sec}. Use -0.0 degrees for angles between -1 and 0.
  * @return Degree
  */
 double dms2deg(const double* dms);

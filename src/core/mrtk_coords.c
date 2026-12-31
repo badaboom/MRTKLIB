@@ -61,7 +61,7 @@
  * return : none
  *-----------------------------------------------------------------------------*/
 extern void deg2dms(double deg, double* dms, int ndec) {
-    double sign = deg < 0.0 ? -1.0 : 1.0, a = fabs(deg);
+    double a = fabs(deg);
     double unit = pow(0.1, ndec);
     dms[0] = floor(a);
     a = (a - dms[0]) * 60.0;
@@ -76,7 +76,7 @@ extern void deg2dms(double deg, double* dms, int ndec) {
             dms[0] += 1.0;
         }
     }
-    dms[0] *= sign;
+    dms[0] = copysign(dms[0], deg);
 }
 /* convert deg-min-sec to degree -----------------------------------------------
  * convert degree-minute-second to degree
@@ -84,7 +84,8 @@ extern void deg2dms(double deg, double* dms, int ndec) {
  * return : degree
  *-----------------------------------------------------------------------------*/
 extern double dms2deg(const double* dms) {
-    double sign = dms[0] < 0.0 ? -1.0 : 1.0;
+    /* For -0 degrees and 30 minutes the degree field carries the only sign. */
+    double sign = signbit(dms[0]) ? -1.0 : 1.0;
     return sign * (fabs(dms[0]) + dms[1] / 60.0 + dms[2] / 3600.0);
 }
 

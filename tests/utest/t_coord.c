@@ -79,9 +79,26 @@ void utest3(void) {
 
     printf("%s utset3 : OK\n", __FILE__);
 }
+static void test_dms_sign(void) {
+    double dms[3], deg;
+    size_t i;
+    const double west[] = {-0.0, 0.0, 18.0};
+    const double angles[] = {-0.5, 0.5, -0.125, -1.5, 1.5, -0.0, 0.0};
+
+    for (i = 0; i < sizeof(angles) / sizeof(angles[0]); i++) {
+        deg2dms(angles[i], dms, 5);
+        assert(signbit(dms[0]) == signbit(angles[i]));
+        deg = dms2deg(dms);
+        assert(deg == angles[i]);
+        assert(signbit(deg) == signbit(angles[i]));
+    }
+    assert(fabs(dms2deg(west) + 0.005) < 1E-12);
+}
+
 int main(void) {
     utest1();
     utest2();
     utest3();
+    test_dms_sign();
     return 0;
 }
